@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#F4EFE6" />
+<title>The Time Energy — When Time Meets Energy</title>
+<meta name="description" content="A time-based insight system powered by Eastern time wisdom. Not to predict your future — but to help you move with the right rhythm. Insights, crystals, and intention." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+SC:wght@600;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet"></noscript>
+<style>
+  :root{
+    --ink:#211D18;            /* warm charcoal */
+    --ink-2:#443C32;
+    --dim:#7B7163;            /* muted sage-grey */
+    --paper:#F4EFE6;          /* warm moonlight ivory */
+    --paper-2:#EBE4D6;
+    --celadon:#EBE4D5;
+    --celadon-2:#DAD0BE;
+    --sage:#C3B7A3;
+    --jade:#A8593A;
+    --jade-soft:#BB6E4C;
+    --jade-deep:#2A241D;
+    --jade-deepest:#1E1915;
+    --gold:#A37C49;
+    --gold-soft:#D6C29A;
+    --gold-deep:#876530;
+    --clay:#94432F;
+    --line:#E2DACA;
+    --line-2:#D6CCB9;
+    --maxw:1200px;
+    --r:16px;
+    --header-h:74px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --f-display:"Fraunces",Georgia,serif;
+    --f-body:"Manrope",system-ui,sans-serif;
+    --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+    --f-zh:"Noto Serif SC",serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 16px);-webkit-text-size-adjust:100%}
+  body{font-family:var(--f-body);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;line-height:1.62;overflow-x:hidden}
+  body.menu-open,body.cart-open{overflow:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:none;background:none}
+  svg{display:block}
+  ::selection{background:var(--jade);color:var(--paper)}
+  :focus-visible{outline:2px solid var(--jade);outline-offset:3px;border-radius:3px}
+  .on-dark a:focus-visible,.on-dark button:focus-visible{outline-color:var(--gold-soft)}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+  .skip-link{position:absolute;left:-999px;top:0;z-index:200;background:var(--jade);color:#fff;padding:12px 18px;border-radius:0 0 10px 0;font-size:.84rem;font-weight:600}
+  .skip-link:focus{left:0}
+
+  .eyebrow{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-deep);display:inline-flex;align-items:center;gap:.7em}
+  .eyebrow.clay{color:var(--clay)}
+  .eyebrow.dim{color:var(--dim)}
+  h2.stitle{font-family:var(--f-display);font-weight:400;font-size:clamp(2.2rem,4.8vw,3.6rem);line-height:1.04;letter-spacing:-.01em;color:var(--ink)}
+  .lead{font-size:1.08rem;color:var(--dim);max-width:54ch;line-height:1.7}
+  .poetic{font-family:var(--f-display);font-style:italic;font-weight:400}
+
+  /* time-ring logo mark */
+  .ring-mark{--d:34px;width:var(--d);height:var(--d);position:relative;flex:0 0 auto}
+  .ring-mark .r{position:absolute;inset:0;border:1.5px solid var(--jade);border-radius:50%}
+  .ring-mark .dot{position:absolute;top:-1px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--gold);transform-origin:50% calc(var(--d)/2 + 1px)}
+  .spin .ring-mark .dot{animation:orbit 9s linear infinite;will-change:transform}
+
+  /* header */
+  header{position:sticky;top:0;z-index:70;background:rgba(246,242,233,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .3s var(--ease),background .3s var(--ease)}
+  header.scrolled{box-shadow:0 10px 30px -22px rgba(45,40,25,.6);background:rgba(246,242,233,.92)}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header{background:rgba(246,242,233,.98)}}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:var(--header-h)}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .word{font-family:var(--f-mono);letter-spacing:.24em;font-size:.82rem;font-weight:500;color:var(--ink)}
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-links a{position:relative;font-size:.82rem;letter-spacing:.02em;color:var(--dim);transition:color .2s}
+  .nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1.5px;background:var(--jade);transition:right .28s var(--ease);border-radius:2px}
+  .nav-links a:hover{color:var(--jade)}
+  .nav-links a:hover::after,.nav-links a.active::after{right:0}
+  .nav-links a.active{color:var(--jade)}
+  .nav-right{display:flex;align-items:center;gap:12px}
+  .cart-btn{display:flex;align-items:center;gap:9px;font-family:var(--f-mono);font-size:.78rem;letter-spacing:.05em;color:var(--ink);border:1px solid var(--line-2);padding:9px 15px;border-radius:999px;transition:border-color .2s,background .2s}
+  .cart-btn:hover{border-color:var(--jade);background:var(--celadon)}
+  .cart-count{background:var(--jade);color:#fff;border-radius:999px;min-width:18px;height:18px;display:grid;place-items:center;font-size:.66rem;padding:0 5px;transition:transform .25s var(--ease)}
+  .cart-count.bump{transform:scale(1.35)}
+  /* mobile menu toggle */
+  .menu-toggle{display:none;width:42px;height:42px;border:1px solid var(--line-2);border-radius:11px;align-items:center;justify-content:center;flex-direction:column;gap:4px;transition:border-color .2s,background .2s}
+  .menu-toggle:hover{border-color:var(--jade);background:var(--celadon)}
+  .menu-toggle span{display:block;width:18px;height:1.6px;background:var(--ink);border-radius:2px;transition:transform .3s var(--ease),opacity .2s var(--ease)}
+  body.menu-open .menu-toggle span:nth-child(1){transform:translateY(5.6px) rotate(45deg)}
+  body.menu-open .menu-toggle span:nth-child(2){opacity:0}
+  body.menu-open .menu-toggle span:nth-child(3){transform:translateY(-5.6px) rotate(-45deg)}
+
+  .btn{font-family:var(--f-body);font-weight:600;font-size:.92rem;padding:14px 26px;border-radius:999px;transition:transform .18s var(--ease),background .2s,color .2s,border-color .2s,box-shadow .2s;display:inline-flex;align-items:center;gap:9px}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--jade);color:#F6F2E6;box-shadow:0 14px 28px -16px rgba(42,72,56,.75)}
+  .btn-primary:hover{background:var(--jade-soft)}
+  .btn-ghost{border:1px solid var(--line-2);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--jade);color:var(--jade)}
+  .btn-ghost-light{border:1px solid rgba(246,242,230,.42);color:#F4EFE3}
+  .btn-ghost-light:hover{border-color:var(--gold);color:var(--gold-soft)}
+  .btn-outline{border:1px solid var(--jade);color:var(--jade)}
+  .btn-outline:hover{background:var(--jade);color:var(--paper)}
+  .btn-sm{padding:10px 20px;font-size:.84rem}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;background:radial-gradient(120% 100% at 50% 0%, #FBF8EF 0%, #F4F0E5 50%, #EBE3D4 100%);border-bottom:1px solid var(--line)}
+  #motes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .hero-rings{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:min(680px,86vw);height:min(680px,86vw);pointer-events:none;opacity:.9}
+  .hero-rings .hr{position:absolute;border-radius:50%;border:1px solid rgba(168,89,58,.13);inset:0}
+  .hero-rings .hr.b{inset:14%;border-color:rgba(163,124,73,.16)}
+  .hero-rings .hr.c{inset:30%;border-color:rgba(33,29,24,.10)}
+  .hero-rings .orb{position:absolute;top:-4px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px 2px rgba(163,124,73,.5);transform-origin:50% calc(min(340px,43vw));}
+  .spin .hero-rings .orb{animation:orbit 26s linear infinite;will-change:transform}
+  .hero-inner{position:relative;z-index:2;text-align:center;padding:86px 0 30px;max-width:880px;margin:0 auto}
+  .hero h1{font-family:var(--f-display);font-weight:400;font-size:clamp(2.9rem,6.4vw,5.4rem);line-height:1.0;letter-spacing:-.02em;margin:22px 0 0;color:var(--ink)}
+  .hero h1 em{font-style:italic;color:var(--jade)}
+  .hero .tagline{font-family:var(--f-display);font-style:italic;font-size:clamp(1.3rem,2.6vw,1.8rem);color:var(--jade-soft);margin-top:18px}
+  .hero .sub{margin:20px auto 0;font-size:1.06rem;color:var(--dim);max-width:50ch;line-height:1.7}
+  .hero .sub b{color:var(--ink-2);font-weight:600}
+
+  /* intention selector */
+  .selector{position:relative;z-index:2;max-width:940px;margin:30px auto 0;padding:0 0 96px}
+  .sel-q{text-align:center;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:22px}
+  .sel-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .sel-card{text-align:left;background:rgba(251,248,240,.7);border:1px solid var(--line);border-radius:15px;padding:20px 22px;transition:border-color .25s,transform .25s,box-shadow .25s,background .25s;display:flex;gap:16px;align-items:flex-start}
+  .sel-card:hover{border-color:var(--jade);transform:translateY(-3px);box-shadow:0 22px 44px -30px rgba(45,40,25,.4);background:#fff}
+  .sel-card.active{border-color:var(--jade);background:#fff;box-shadow:0 22px 44px -30px rgba(45,40,25,.45)}
+  .sel-card .ix{font-family:var(--f-mono);font-size:.72rem;color:var(--gold-deep);padding-top:3px}
+  .sel-card .qt{font-family:var(--f-display);font-size:1.18rem;color:var(--ink);line-height:1.2}
+  .sel-card .qs{font-size:.84rem;color:var(--dim);margin-top:5px;line-height:1.5}
+  .sel-result{margin-top:16px;border:1px solid var(--celadon-2);background:linear-gradient(180deg,#FBF9F1,#F4F0E4);border-radius:15px;overflow:hidden;max-height:0;opacity:0;transition:max-height .5s var(--ease),opacity .4s var(--ease)}
+  .sel-result.show{max-height:340px;opacity:1}
+  .sel-result .inner{padding:24px 26px;display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+  .sr-block{flex:1;min-width:200px}
+  .sr-k{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:7px}
+  .sr-v{font-family:var(--f-display);font-size:1.32rem;color:var(--ink);line-height:1.15}
+  .sr-v small{display:block;font-family:var(--f-body);font-size:.82rem;color:var(--dim);margin-top:4px;font-style:normal}
+  .sr-cry{display:flex;align-items:center;gap:12px}
+  .sr-cry .gem{width:38px;height:38px;border-radius:9px;flex:0 0 auto}
+  .sr-cta{display:flex;gap:10px;flex-wrap:wrap}
+  .sel-divider{width:1px;align-self:stretch;background:var(--celadon-2)}
+
+  /* philosophy band */
+  .philo{background:var(--jade-deep);color:var(--paper);text-align:center}
+  .philo .wrap{padding:54px 32px}
+  .philo p{font-family:var(--f-display);font-style:italic;font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.35;color:#F1ECDB}
+  .philo p .g{color:var(--gold-soft)}
+
+  /* section spacing */
+  .block{padding:100px 0}
+  .block-head{max-width:760px;margin-bottom:54px}
+  .block-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .block-head .lead{margin-top:18px}
+  .block-head.center .lead{margin-left:auto;margin-right:auto}
+
+  /* insights (products) */
+  .ins-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .ins{background:#FBF8F0;border:1px solid var(--line);border-radius:var(--r);padding:32px 28px 28px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s}
+  .ins::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent)}
+  .ins:hover{transform:translateY(-6px);box-shadow:0 32px 56px -36px rgba(45,40,25,.42);border-color:var(--accent)}
+  .ins .horizon{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+  .ins h3{font-family:var(--f-display);font-weight:400;font-size:1.9rem;color:var(--ink);line-height:1.05;margin:12px 0 4px}
+  .ins .pname{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.06em;color:var(--dim);text-transform:uppercase}
+  .ins .q{font-size:.96rem;color:var(--ink-2);margin:16px 0 8px;font-weight:500}
+  .ins .desc{font-size:.9rem;color:var(--dim);flex:1;line-height:1.6}
+  .ins .pricerow{display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px;margin:22px 0 16px}
+  .ins .price{font-family:var(--f-display);font-size:2rem;color:var(--ink)}
+  .ins .price small{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.06em;color:var(--dim)}
+  .ins .delivery{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.05em;color:var(--dim);text-align:right;line-height:1.5}
+  .ins .add{width:100%;background:var(--ink);color:var(--paper);border-radius:11px;padding:13px;font-weight:600;font-size:.88rem;transition:background .2s}
+  .ins .add:hover{background:var(--accent)}
+
+  /* how it works */
+  .how{background:var(--jade-deep);color:var(--paper)}
+  .how .stitle{color:#F6F2E6}
+  .how .lead{color:#C3B7A4}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:14px}
+  .pil{border-top:1px solid #463B2E;padding-top:24px}
+  .pil .pk{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.16em;color:var(--gold-soft)}
+  .pil h4{font-family:var(--f-display);font-weight:400;font-size:1.7rem;color:#F6F2E6;margin:12px 0 8px}
+  .pil p{font-size:.92rem;color:#C3B7A4;line-height:1.65}
+
+  /* flow loop */
+  .flow{background:var(--paper);overflow:hidden}
+  .loop-wrap{position:relative;width:min(560px,90vw);height:min(560px,90vw);margin:30px auto 0}
+  .loop-ring{position:absolute;inset:8%;border-radius:50%;border:1.5px dashed var(--celadon-2)}
+  .spin .loop-ring{animation:spinslow 60s linear infinite;will-change:transform}
+  .loop-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:46%}
+  .loop-center .lc-zh{font-family:var(--f-zh);font-weight:600;font-size:2.4rem;color:var(--jade);opacity:.92}
+  .loop-center .lc-t{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-top:8px}
+  .loop-node{position:absolute;left:50%;top:50%;width:150px;margin-left:-75px;text-align:center;transform:translate(var(--x),var(--y))}
+  .loop-node .ln-dot{width:44px;height:44px;border-radius:50%;background:#FBF8F0;border:1px solid var(--celadon-2);display:grid;place-items:center;margin:0 auto 10px;font-family:var(--f-mono);font-size:.82rem;color:var(--jade);font-weight:500;box-shadow:0 8px 20px -12px rgba(45,40,25,.4)}
+  .loop-node .ln-t{font-family:var(--f-display);font-size:1.04rem;color:var(--ink);line-height:1.2}
+  .loop-node .ln-s{font-size:.74rem;color:var(--dim);margin-top:3px}
+  .loop-mobile{display:none}
+
+  /* shop by intention */
+  .intent{background:var(--celadon)}
+  .intent-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:14px}
+  .int-card{background:#FBF8F0;border:1px solid var(--line);border-radius:var(--r);padding:24px 20px;display:flex;flex-direction:column;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+  .int-card:hover{transform:translateY(-5px);box-shadow:0 24px 44px -32px rgba(45,40,25,.45)}
+  .int-card .gems{display:flex;margin-bottom:16px}
+  .int-card .gems .g{width:30px;height:30px;border-radius:50%;border:2px solid #FBF8F0}
+  .int-card .gems .g+ .g{margin-left:-10px}
+  .int-card h4{font-family:var(--f-display);font-weight:500;font-size:1.18rem;color:var(--ink);line-height:1.15}
+  .int-card .stones{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.04em;color:var(--gold-deep);text-transform:uppercase;margin:7px 0 9px}
+  .int-card p{font-size:.82rem;color:var(--dim);flex:1;line-height:1.5}
+  .int-card .shop{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.08em;color:var(--jade);margin-top:14px;display:inline-flex;align-items:center;gap:6px;transition:gap .2s}
+  .int-card .shop:hover{gap:11px}
+
+  /* gemstone grid */
+  .gems-sec{background:var(--paper)}
+  .gem-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:14px}
+  .gcard{background:#FBF8F0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+  .gcard:hover{transform:translateY(-5px);box-shadow:0 24px 44px -32px rgba(45,40,25,.45)}
+  .gcard .gv{height:118px;position:relative;display:grid;place-items:center}
+  .gcard .gv .facet{width:54px;height:54px;opacity:.92;filter:drop-shadow(0 4px 10px rgba(0,0,0,.18))}
+  .gcard .gb{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
+  .gcard .gp{font-family:var(--f-mono);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+  .gcard h4{font-family:var(--f-display);font-size:1.22rem;font-weight:500;color:var(--ink);line-height:1.1;margin:5px 0 10px}
+  .gcard .grow{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+  .gcard .gpr{font-family:var(--f-display);font-weight:500;font-size:1.22rem;color:var(--ink)}
+  .gcard .gadd{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.06em;border:1px solid var(--ink);color:var(--ink);padding:8px 13px;border-radius:9px;transition:background .2s,color .2s}
+  .gcard .gadd:hover{background:var(--ink);color:var(--paper)}
+
+  /* live with energy (jewelry / decor / gifting showcase) */
+  .live{background:var(--jade-deep);color:var(--paper)}
+  .live .stitle{color:#F6F2E6}
+  .live .lead{color:#C3B7A4}
+  .live-sub{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);margin:54px 0 20px}
+  .tile-row{display:grid;gap:14px}
+  .jew-row{grid-template-columns:repeat(5,1fr)}
+  .zone-row{grid-template-columns:repeat(5,1fr)}
+  .gift-row{grid-template-columns:repeat(5,1fr)}
+  .tile{border:1px solid #463B2E;border-radius:14px;padding:22px 20px;background:rgba(45,38,30,.34);transition:border-color .25s,transform .25s;display:flex;flex-direction:column;min-height:128px}
+  .tile:hover{border-color:var(--gold);transform:translateY(-4px)}
+  .tile .tname{font-family:var(--f-display);font-size:1.24rem;color:#F1ECDB}
+  .tile .tline{font-size:.82rem;color:#B4A895;margin-top:6px;flex:1}
+  .tile .tgo{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.08em;color:var(--gold-soft);margin-top:12px}
+  .tile .tgems{display:flex;margin-bottom:14px}
+  .tile .tgems .g{width:24px;height:24px;border-radius:50%;border:2px solid var(--jade-deep)}
+  .tile .tgems .g+ .g{margin-left:-8px}
+
+  /* about / ethics */
+  .about{background:var(--paper)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+  .about-l .seal{--s:64px;width:var(--s);height:var(--s);border-radius:9px;background:var(--clay);color:#F7EFE2;display:grid;place-items:center;font-family:var(--f-zh);font-weight:900;font-size:calc(var(--s)*.46);box-shadow:inset 0 0 0 2px rgba(247,239,226,.3),inset 0 0 0 4px var(--clay);transform:rotate(-3deg);margin-bottom:24px}
+  .about-l h2{font-family:var(--f-display);font-weight:400;font-size:clamp(2rem,4vw,3rem);color:var(--ink);line-height:1.06}
+  .about-l p{margin-top:18px;color:var(--dim);font-size:.98rem;line-height:1.75}
+  .about-l p .poetic{color:var(--jade-soft);font-size:1.1rem}
+  .ethics{display:flex;flex-direction:column;gap:0}
+  .eth{border-bottom:1px solid var(--line);padding:22px 0}
+  .eth:first-child{border-top:1px solid var(--line)}
+  .eth .ek{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);margin-bottom:8px}
+  .eth h4{font-family:var(--f-display);font-weight:500;font-size:1.3rem;color:var(--ink);margin-bottom:6px}
+  .eth p{font-size:.92rem;color:var(--dim);line-height:1.65}
+  .eth .vow{font-family:var(--f-mono);font-size:.84rem;color:var(--ink-2);line-height:1.9}
+
+  /* membership / cta */
+  .member{background:linear-gradient(135deg,var(--jade),var(--jade-deep));color:#F4EFE3}
+  .member .wrap{padding:80px 32px}
+  .member-top{text-align:center;max-width:620px;margin:0 auto 44px}
+  .member-top .zh{font-family:var(--f-zh);font-size:1.3rem;color:var(--gold-soft);letter-spacing:.12em;margin-top:12px}
+  .member-top h2{font-family:var(--f-display);font-weight:400;font-size:clamp(2rem,4vw,3rem);line-height:1.08;margin-top:8px}
+  .member-top p{margin-top:14px;color:#E3DAC9}
+  .news-form{display:flex;gap:10px;flex-wrap:wrap;max-width:520px;margin:0 auto}
+  .news-form input{flex:1;min-width:220px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.4);color:#fff;padding:15px 18px;border-radius:11px;font-family:var(--f-body);font-size:.95rem}
+  .news-form input::placeholder{color:rgba(255,255,255,.7)}
+  .news-form input:focus{outline:none;border-color:#fff;background:rgba(255,255,255,.18)}
+  .news-form button{background:var(--gold);color:#241d07;border-radius:11px;padding:15px 26px;font-weight:700;font-size:.9rem;white-space:nowrap;transition:filter .2s}
+  .news-form button:hover{filter:brightness(1.06)}
+  .news-note{font-size:.74rem;color:#D2C8B2;margin:12px auto 0;text-align:center;max-width:520px}
+  .member-perks{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+  .perk{display:flex;align-items:center;gap:10px;font-size:.86rem;color:#E7DECE}
+  .perk svg{width:18px;height:18px;stroke:var(--gold-soft);fill:none;stroke-width:1.6}
+
+  /* footer */
+  footer{background:var(--jade-deepest);color:var(--paper)}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;gap:30px;padding:74px 32px 30px;max-width:var(--maxw);margin:0 auto}
+  .foot-brand .word{font-family:var(--f-mono);letter-spacing:.22em;font-size:.86rem;color:#D2C8B2;margin-top:14px}
+  .foot-brand p{margin-top:14px;font-size:.84rem;color:#A89D88;max-width:30ch;line-height:1.6}
+  .foot-pay{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .pay-chip{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.05em;color:#D2C8B2;border:1px solid #463A2D;border-radius:6px;padding:5px 9px;background:rgba(255,255,255,.03)}
+  .fcol h5{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:16px}
+  .fcol a{display:block;font-size:.85rem;color:#B9AE9B;margin-bottom:11px;transition:color .2s}
+  .fcol a:hover{color:var(--paper)}
+  .foot-base{border-top:1px solid #3B3127;max-width:var(--maxw);margin:0 auto;padding:22px 32px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.74rem;color:#8A8070}
+  .foot-base .dl{max-width:60ch}
+
+  /* cart drawer */
+  .overlay{position:fixed;inset:0;background:rgba(20,16,10,.46);opacity:0;pointer-events:none;transition:opacity .3s;z-index:90;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+  .overlay.open{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:412px;max-width:92vw;background:var(--paper);z-index:95;transform:translateX(100%);transition:transform .38s var(--ease);display:flex;flex-direction:column;box-shadow:-20px 0 60px -20px rgba(0,0,0,.45);will-change:transform}
+  .drawer.open{transform:translateX(0)}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px solid var(--line)}
+  .drawer-head h3{font-family:var(--f-display);font-size:1.5rem;font-weight:500;color:var(--ink)}
+  .drawer-close{font-family:var(--f-mono);font-size:1.5rem;color:var(--dim);width:34px;height:34px;border-radius:9px;transition:background .2s}
+  .drawer-close:hover{background:var(--celadon)}
+  .drawer-body{flex:1;overflow-y:auto;padding:8px 24px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .cart-empty{text-align:center;color:var(--dim);padding:64px 0;font-size:.9rem}
+  .cart-empty .ring-mark{--d:48px;margin:0 auto 18px}
+  .ci{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+  .ci .ci-acc{width:6px;align-self:stretch;border-radius:3px;background:var(--accent,#999)}
+  .ci .ci-main{flex:1}
+  .ci .ci-name{font-family:var(--f-display);font-size:1.1rem;font-weight:500;color:var(--ink);line-height:1.12}
+  .ci .ci-sub{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.06em;color:var(--dim);margin-top:3px;text-transform:uppercase}
+  .ci .ci-controls{display:flex;align-items:center;gap:12px;margin-top:10px}
+  .ci .qty{display:flex;align-items:center;border:1px solid var(--line-2);border-radius:9px;overflow:hidden}
+  .ci .qty button{width:28px;height:28px;color:var(--ink);font-size:1rem;line-height:1}
+  .ci .qty button:hover{background:var(--celadon)}
+  .ci .qty span{width:30px;text-align:center;font-family:var(--f-mono);font-size:.82rem}
+  .ci .rm{font-size:.72rem;color:var(--dim);text-decoration:underline;text-underline-offset:2px}
+  .ci .rm:hover{color:var(--clay)}
+  .ci .ci-price{font-family:var(--f-display);font-weight:500;font-size:1.12rem;color:var(--ink)}
+  .drawer-foot{border-top:1px solid var(--line);padding:18px 24px 22px}
+  .ship-line{display:flex;align-items:center;gap:8px;font-size:.76rem;color:var(--jade);margin-bottom:12px;font-weight:600}
+  .ship-line svg{width:15px;height:15px;stroke:var(--jade);fill:none;stroke-width:1.7}
+  .sub-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  .sub-row .l{font-size:.86rem;color:var(--dim)}
+  .sub-row .t{font-family:var(--f-display);font-weight:500;font-size:1.7rem;color:var(--ink)}
+  .drawer-foot .vat{font-family:var(--f-mono);font-size:.62rem;color:var(--dim);letter-spacing:.04em;margin-bottom:14px}
+  .checkout{width:100%;background:var(--jade);color:#F6F2E6;border-radius:11px;padding:15px;font-weight:600;font-size:.95rem;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:9px}
+  .checkout svg{width:15px;height:15px;stroke:#F6F2E6;fill:none;stroke-width:1.8}
+  .checkout:hover{background:var(--jade-soft)}
+  .pay-row{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:14px}
+  .pay-row .pc{font-family:var(--f-mono);font-size:.58rem;letter-spacing:.04em;color:var(--dim);border:1px solid var(--line-2);border-radius:5px;padding:4px 8px}
+  .co-msg{font-size:.78rem;color:var(--dim);text-align:center;margin-top:12px;line-height:1.5}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+
+  @keyframes orbit{to{transform:rotate(360deg)}}
+  @keyframes spinslow{to{transform:rotate(360deg)}}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+
+  @media(max-width:1040px){
+    .nav-links{display:none}
+    .menu-toggle{display:flex}
+    .about-grid{grid-template-columns:1fr;gap:36px}
+    .intent-grid,.gem-grid{grid-template-columns:repeat(3,1fr)}
+    .jew-row,.zone-row,.gift-row{grid-template-columns:repeat(3,1fr)}
+    .foot-grid{grid-template-columns:1fr 1fr 1fr}
+  }
+  @media(max-width:760px){
+    .wrap{padding:0 20px}
+    .sel-grid,.ins-grid,.pillars{grid-template-columns:1fr}
+    .intent-grid,.gem-grid{grid-template-columns:repeat(2,1fr)}
+    .jew-row,.zone-row,.gift-row{grid-template-columns:repeat(2,1fr)}
+    .block{padding:70px 0}
+    .sel-result .inner{flex-direction:column;align-items:flex-start;gap:18px}
+    .sel-divider{display:none}
+    .loop-wrap{display:none}
+    .loop-mobile{display:block;margin-top:24px}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .cart-btn span.lbl{display:none}
+    .sel-result.show{max-height:560px}
+  }
+
+  /* mobile slide-in nav */
+  .mobile-nav{position:fixed;top:var(--header-h);left:0;right:0;z-index:65;background:rgba(246,242,233,.97);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transform:translateY(-12px);opacity:0;pointer-events:none;transition:transform .32s var(--ease),opacity .28s var(--ease);max-height:calc(100vh - var(--header-h));overflow-y:auto}
+  body.menu-open .mobile-nav{transform:translateY(0);opacity:1;pointer-events:auto}
+  .mobile-nav a{display:block;padding:16px 32px;font-size:1rem;color:var(--ink);border-bottom:1px solid var(--line);transition:background .2s,color .2s}
+  .mobile-nav a:hover,.mobile-nav a.active{background:var(--celadon);color:var(--jade)}
+  @media(min-width:1041px){.mobile-nav{display:none}}
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important}
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    #motes,.hero-rings .orb{display:none}
+  }
+</style>
+</head>
+<body class="spin">
+
+<a class="skip-link" href="#insights">Skip to content</a>
+
+<!-- HEADER -->
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="The Time Energy home">
+      <span class="ring-mark"><span class="r"></span><span class="dot"></span></span>
+      <span class="word">THE TIME ENERGY</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#insights">Insights</a>
+      <a href="#intent">Crystals</a>
+      <a href="#live">Jewelry &amp; Home</a>
+      <a href="#about">About</a>
+      <a href="#member">Circle</a>
+    </nav>
+    <div class="nav-right">
+      <button class="cart-btn" id="openCart" aria-label="Open cart" aria-haspopup="dialog"><span class="lbl">Cart</span><span class="cart-count" id="cartCount">0</span></button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+  <a href="#insights">Insights</a>
+  <a href="#intent">Crystals</a>
+  <a href="#live">Jewelry &amp; Home</a>
+  <a href="#about">About</a>
+  <a href="#member">Circle</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <canvas id="motes" aria-hidden="true"></canvas>
+  <div class="hero-rings" aria-hidden="true">
+    <div class="hr"></div><div class="hr b"></div><div class="hr c"></div>
+    <div class="orb"></div>
+  </div>
+  <div class="wrap">
+    <div class="hero-inner">
+      <div class="eyebrow">POWERED BY EASTERN TIME SYSTEMS</div>
+      <h1>When Time Meets <em>Energy</em></h1>
+      <div class="tagline">Clarity comes from timing.</div>
+      <p class="sub">Not to predict your future — <b>but to help you move with the right rhythm.</b></p>
+    </div>
+
+    <!-- intention selector -->
+    <div class="selector">
+      <div class="sel-q">What are you wondering about right now?</div>
+      <div class="sel-grid" id="selGrid"></div>
+      <div class="sel-result" id="selResult" aria-live="polite">
+        <div class="inner">
+          <div class="sr-block">
+            <div class="sr-k">Begin with</div>
+            <div class="sr-v" id="srInsight">—<small id="srProduct"></small></div>
+          </div>
+          <div class="sel-divider"></div>
+          <div class="sr-block">
+            <div class="sr-k">A stone to carry</div>
+            <div class="sr-cry"><span class="gem" id="srGem"></span><div class="sr-v" id="srCrystal" style="font-size:1.1rem">—<small id="srIntention"></small></div></div>
+          </div>
+          <div class="sr-cta">
+            <a href="#insights" class="btn btn-primary btn-sm">Begin this reading →</a>
+            <a href="#intent" class="btn btn-ghost btn-sm">See the stone</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philo on-dark">
+  <div class="wrap"><p>Time is invisible.<br><span class="g">Energy makes it felt.</span></p></div>
+</section>
+
+<!-- INSIGHTS -->
+<section class="block" id="insights" style="background:var(--paper)">
+  <div class="wrap">
+    <div class="block-head reveal">
+      <div class="eyebrow dim">THREE CORE INSIGHTS</div>
+      <h2 class="stitle" style="margin-top:16px">See your timing across<br>year, situation, and day.</h2>
+      <p class="lead">Each insight is a calm, plainly written reading delivered as a designed PDF. Not a prediction — a sense of the rhythm you're in, and how to move with it.</p>
+    </div>
+    <div class="ins-grid">
+      <article class="ins reveal" style="--accent:var(--gold-deep)">
+        <span class="horizon">01 — This Year</span>
+        <h3>Annual Strategy Map</h3>
+        <span class="pname">Your yearly rhythm &amp; direction</span>
+        <p class="q">What should I focus on this year?</p>
+        <p class="desc">Clarity on the year you're stepping into — where the openings are, where to conserve energy, and the focus that fits the season ahead.</p>
+        <div class="pricerow"><span class="price">€29 <small>ONE-TIME</small></span><span class="delivery">PDF · WITHIN 24H</span></div>
+        <button class="add" data-add data-id="year" data-name="Annual Strategy Map" data-sub="This Year · Reading" data-price="29" data-accent="var(--gold-deep)">Add to cart</button>
+      </article>
+      <article class="ins reveal" style="--accent:var(--jade)">
+        <span class="horizon">02 — This Situation</span>
+        <h3>Situation Timing</h3>
+        <span class="pname">Read where things really stand</span>
+        <p class="q">What's really happening — and how should I move?</p>
+        <p class="desc">See the current state of a situation, what's creating resistance, and whether the moment calls for action, patience, or a change of direction.</p>
+        <div class="pricerow"><span class="price">€19 <small>ONE-TIME</small></span><span class="delivery">PDF · WITHIN 24H</span></div>
+        <button class="add" data-add data-id="situation" data-name="Situation Timing Analysis" data-sub="This Situation · Reading" data-price="19" data-accent="var(--jade)">Add to cart</button>
+      </article>
+      <article class="ins reveal" style="--accent:var(--water,#A47864)">
+        <span class="horizon">03 — Today</span>
+        <h3>Daily Timing</h3>
+        <span class="pname">How to use today's energy</span>
+        <p class="q">How should I use today's energy?</p>
+        <p class="desc">A short daily read on what flows more easily today and what's better not forced — a small alignment before the day begins.</p>
+        <div class="pricerow"><span class="price">€5 <small>OR IN THE CIRCLE</small></span><span class="delivery">DAILY · BY EMAIL</span></div>
+        <button class="add" data-add data-id="today" data-name="Daily Timing Awareness" data-sub="Today · Reading" data-price="5" data-accent="#A47864">Add to cart</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="block how on-dark" id="how">
+  <div class="wrap">
+    <div class="block-head reveal">
+      <div class="eyebrow" style="color:var(--gold-soft)">HOW IT WORKS</div>
+      <h2 class="stitle" style="margin-top:16px">Timing, energy, and<br>something to hold.</h2>
+      <p class="lead">We translate Eastern time wisdom into modern, accessible guidance. This is not fortune-telling. It is timing awareness.</p>
+    </div>
+    <div class="pillars">
+      <div class="pil reveal"><div class="pk">01 — TIMING</div><h4>Read the rhythm</h4><p>Annual cycles, situational timing, and daily rhythms — the structure of <em>when</em>, drawn from Eastern time systems.</p></div>
+      <div class="pil reveal"><div class="pk">02 — ENERGY</div><h4>Feel the state</h4><p>Human-centered energy states translate that timing into something you can actually sense and use, day to day.</p></div>
+      <div class="pil reveal"><div class="pk">03 — SUPPORT</div><h4>Hold an anchor</h4><p>Crystals as physical anchors — a quiet, tangible reminder of the intention you're moving toward.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW LOOP -->
+<section class="block flow" id="flow">
+  <div class="wrap">
+    <div class="block-head center reveal">
+      <div class="eyebrow dim">THE RHYTHM OF THE EXPERIENCE</div>
+      <h2 class="stitle" style="margin-top:16px">One quiet loop.</h2>
+      <p class="lead">Insight points to an intention; the intention has a stone; the stone keeps you with it — until you return for the next insight.</p>
+    </div>
+
+    <div class="loop-wrap reveal" id="loopWrap">
+      <div class="loop-ring"></div>
+      <div class="loop-center"><div class="lc-zh">時氣</div><div class="lc-t">Time · Energy</div></div>
+      <!-- nodes positioned by JS -->
+    </div>
+
+    <div class="loop-mobile reveal" id="loopMobile"></div>
+  </div>
+</section>
+
+<!-- SHOP BY INTENTION -->
+<section class="block intent" id="intent">
+  <div class="wrap">
+    <div class="block-head reveal">
+      <div class="eyebrow dim">SHOP BY INTENTION</div>
+      <h2 class="stitle" style="margin-top:16px">Choose your crystal by<br>purpose and vibration.</h2>
+      <p class="lead">Five intentions, each with the stones traditionally turned to for it. Start from how you want to feel.</p>
+    </div>
+    <div class="intent-grid" id="intentGrid"></div>
+  </div>
+</section>
+
+<!-- SHOP BY GEMSTONE -->
+<section class="block gems-sec" id="gems">
+  <div class="wrap">
+    <div class="block-head reveal">
+      <div class="eyebrow dim">SHOP BY GEMSTONE</div>
+      <h2 class="stitle" style="margin-top:16px">Every stone, one place.</h2>
+      <p class="lead">Genuine, responsibly sourced, and cleansed before dispatch. Tap a stone to add it to your cart.</p>
+    </div>
+    <div class="gem-grid" id="gemGrid"></div>
+  </div>
+</section>
+
+<!-- LIVE WITH ENERGY -->
+<section class="block live on-dark" id="live">
+  <div class="wrap">
+    <div class="block-head reveal">
+      <div class="eyebrow" style="color:var(--gold-soft)">WEAR IT · PLACE IT · GIVE IT</div>
+      <h2 class="stitle" style="margin-top:16px">Live with your energy.</h2>
+      <p class="lead">Beyond the reading, carry the intention into what you wear, the space you live in, and what you give.</p>
+    </div>
+
+    <div class="live-sub reveal">Jewelry — wear your frequency</div>
+    <div class="tile-row jew-row">
+      <div class="tile reveal"><div class="tname">Rings</div><div class="tline">Manifest your energy</div><div class="tgo">EXPLORE →</div></div>
+      <div class="tile reveal"><div class="tname">Necklaces</div><div class="tline">Carry your light</div><div class="tgo">EXPLORE →</div></div>
+      <div class="tile reveal"><div class="tname">Earrings</div><div class="tline">A whisper of elegance</div><div class="tgo">EXPLORE →</div></div>
+      <div class="tile reveal"><div class="tname">Bracelets</div><div class="tline">A circle of protection</div><div class="tgo">EXPLORE →</div></div>
+      <div class="tile reveal"><div class="tname">Sets</div><div class="tline">Made for gifting</div><div class="tgo">EXPLORE →</div></div>
+    </div>
+
+    <div class="live-sub reveal">Home — five energy zones</div>
+    <div class="tile-row zone-row" id="zoneRow"></div>
+
+    <div class="live-sub reveal">Gifting — energy &amp; intention</div>
+    <div class="tile-row gift-row">
+      <div class="tile reveal"><div class="tname">For Her</div><div class="tgo" style="margin-top:auto">EXPLORE →</div></div>
+      <div class="tile reveal"><div class="tname">For Him</div><div class="tgo" style="margin-top:auto">EXPLORE →</div></div>
+      <div class="tile reveal"><div class="tname">Anniversary</div><div class="tgo" style="margin-top:auto">EXPLORE →</div></div>
+      <div class="tile reveal"><div class="tname">Birthday</div><div class="tgo" style="margin-top:auto">EXPLORE →</div></div>
+      <div class="tile reveal"><div class="tname">Zodiac Gifts</div><div class="tgo" style="margin-top:auto">EXPLORE →</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / ETHICS -->
+<section class="block about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-l reveal">
+      <div class="seal">時</div>
+      <h2>When Time<br>Meets Energy.</h2>
+      <p>The Time Energy is a time-based insight system designed to help people move through life with greater clarity and alignment. We believe clarity does not come from predicting outcomes, but from understanding timing, rhythm, and energy.</p>
+      <p class="poetic">In a world that moves too fast, timing awareness creates space.</p>
+    </div>
+    <div class="ethics reveal">
+      <div class="eth"><div class="ek">What we do</div><h4>Timing awareness, not prediction</h4><p>We translate Eastern time wisdom into modern, accessible guidance for everyday life and meaningful decisions. This is not fortune-telling — it's a clearer sense of rhythm.</p></div>
+      <div class="eth"><div class="ek">Our ethics</div><div class="vow">We do not predict the future.<br>We do not promise certainty or control.<br>All decisions remain yours.</div></div>
+      <div class="eth"><div class="ek">Our philosophy</div><h4>Clarity comes from timing</h4><p>Time is invisible; energy makes it felt. We exist to give that felt sense a little more space — so you can move with the moment instead of against it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section class="member on-dark" id="member">
+  <div class="wrap">
+    <div class="member-top">
+      <div class="eyebrow" style="color:var(--gold-soft);justify-content:center">MEMBERSHIP &amp; SUPPORT</div>
+      <div class="zh">能量圈</div>
+      <h2>Join our energy circle.</h2>
+      <p>Daily timing awareness, member pricing on every stone, and one quiet note when the rhythm of the season turns.</p>
+    </div>
+    <form class="news-form" id="newsForm" novalidate>
+      <input type="email" id="newsEmail" name="email" placeholder="your@email.com" aria-label="Email address" autocomplete="email" />
+      <button type="submit" id="newsBtn">Join the circle</button>
+    </form>
+    <div class="news-note" id="newsNote" aria-live="polite">No spam. One email when the season turns. Unsubscribe anytime.</div>
+    <div class="member-perks">
+      <div class="perk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Daily timing</div>
+      <div class="perk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12V8H6a2 2 0 0 1 0-4h12v4"/><path d="M4 6v12a2 2 0 0 0 2 2h14v-4"/></svg> Member pricing</div>
+      <div class="perk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 6.9H22l-6 4.4 2.3 7L12 16.9 5.7 20.3l2.3-7-6-4.4h7.6z"/></svg> Loyalty rewards</div>
+      <div class="perk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg> Free shipping over €60</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <span class="brand"><span class="ring-mark"><span class="r" style="border-color:var(--gold-soft)"></span><span class="dot"></span></span><span class="word" style="color:#D2C8B2">THE TIME ENERGY</span></span>
+      <p>Clarity comes from timing. A calm space to move with the rhythm — insight, intention, and the stones that anchor them.</p>
+      <div class="foot-pay"><span class="pay-chip">VISA</span><span class="pay-chip">Mastercard</span><span class="pay-chip">PayPal</span><span class="pay-chip">Apple&nbsp;Pay</span><span class="pay-chip">Klarna</span></div>
+    </div>
+    <div class="fcol"><h5>Insights</h5><a href="#insights">This Year</a><a href="#insights">This Situation</a><a href="#insights">Today</a><a href="#how">How it works</a></div>
+    <div class="fcol"><h5>Shop</h5><a href="#intent">By Intention</a><a href="#gems">By Gemstone</a><a href="#live">Jewelry</a><a href="#live">Home Décor</a><a href="#live">Gifting</a></div>
+    <div class="fcol"><h5>Circle</h5><a href="#member">Join</a><a href="#member">Loyalty Rewards</a><a href="#">Shipping &amp; Returns</a><a href="#">Contact</a></div>
+    <div class="fcol"><h5>About</h5><a href="#about">Our Story</a><a href="#about">Our Ethics</a><a href="#about">Philosophy</a><a href="#">FAQ</a></div>
+  </div>
+  <div class="foot-base">
+    <span>© 2026 The Time Energy. Clarity comes from timing.</span>
+    <span class="dl">We do not predict the future or promise certainty. For reflection and alignment — all decisions remain yours.</span>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Shopping cart" aria-hidden="true">
+  <div class="drawer-head"><h3>Your cart</h3><button class="drawer-close" id="closeCart" aria-label="Close cart">×</button></div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot" style="display:none">
+    <div class="ship-line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg> Guest checkout — no account needed</div>
+    <div class="sub-row"><span class="l">Subtotal</span><span class="t" id="subtotal">€0</span></div>
+    <div class="vat">VAT INCLUDED · READINGS BY EMAIL · STONES SHIPPED IN 2–4 DAYS</div>
+    <button class="checkout" id="checkoutBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Secure checkout</button>
+    <div class="pay-row"><span class="pc">SSL</span><span class="pc">VISA</span><span class="pc">Mastercard</span><span class="pc">PayPal</span><span class="pc">Apple Pay</span></div>
+    <p class="co-msg" id="coMsg" aria-live="polite"></p>
+  </div>
+</aside>
+
+<script>
+(function(){
+  "use strict";
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce)document.body.classList.remove('spin');
+  var $=function(id){return document.getElementById(id);};
+
+  /* ---- data ---- */
+  var GEMS=[
+    {id:'rose',name:'Rose Quartz',c1:'#EAC6CB',c2:'#D593A0',purpose:'Love & Self-Acceptance',price:28},
+    {id:'garnet',name:'Garnet',c1:'#9C3340',c2:'#5E1A26',purpose:'Passion & Vitality',price:34},
+    {id:'amethyst',name:'Amethyst',c1:'#A088BE',c2:'#6E5594',purpose:'Mind & Body Balance',price:30},
+    {id:'phantom',name:'Green Phantom',c1:'#7BAE88',c2:'#3E6B50',purpose:'Health & Healing',price:46},
+    {id:'citrine',name:'Citrine',c1:'#EBC065',c2:'#C8923A',purpose:'Wealth & Abundance',price:32},
+    {id:'tiger',name:"Tiger's Eye",c1:'#BE8945',c2:'#7A4F22',purpose:'Career & Grounding',price:24},
+    {id:'obsidian',name:'Obsidian',c1:'#45454C',c2:'#16161A',purpose:'Grounding & Protection',price:26},
+    {id:'tourmaline',name:'Black Tourmaline',c1:'#36363C',c2:'#131316',purpose:'Shielding & Protection',price:28},
+    {id:'lapis',name:'Lapis Lazuli',c1:'#3A66A8',c2:'#1B3A6B',purpose:'Focus & Wisdom',price:42},
+    {id:'aqua',name:'Aquamarine',c1:'#A6D7D5',c2:'#6FB0AE',purpose:'Serenity & Calm',price:44},
+    {id:'moonstone',name:'Moonstone',c1:'#ECEAE4',c2:'#C7C5D6',purpose:'Intuition & Tranquility',price:38},
+    {id:'clear',name:'Clear Quartz',c1:'#EFECE4',c2:'#D2CEC2',purpose:'Clarity & Amplify',price:22},
+    {id:'aventurine',name:'Aventurine',c1:'#8BB291',c2:'#5C8A66',purpose:'Prosperity & Luck',price:26}
+  ];
+  var GBY={}; GEMS.forEach(function(g){GBY[g.id]=g;});
+  function grad(g){return 'linear-gradient(140deg,'+g.c1+','+g.c2+')';}
+
+  var INTENTIONS=[
+    {title:'Love & Attraction',purpose:'Open the heart and soften self-judgment.',stones:['rose','garnet'],accent:'#C98F95'},
+    {title:'Peace & Healing',purpose:'Steady the mind and restore the body.',stones:['amethyst','phantom'],accent:'#9B8AA6'},
+    {title:'Wealth & Vitality',purpose:'Direction, drive, and the courage to act.',stones:['citrine','tiger'],accent:'#C2A35E'},
+    {title:'Protection & Balance',purpose:'Ground the energy and hold a clear edge.',stones:['obsidian','tourmaline'],accent:'#45454C'},
+    {title:'Focus & Calm',purpose:'Quiet the noise and find the next clear step.',stones:['lapis','aqua'],accent:'#6FA7A8'}
+  ];
+
+  var ZONES=[
+    {name:'Love Corner',stones:['rose','amethyst'],line:'Love & self-acceptance'},
+    {name:'Wealth Zone',stones:['citrine','aventurine'],line:'Wealth & prosperity'},
+    {name:'Health Corner',stones:['phantom','clear'],line:'Health & healing'},
+    {name:'Calm Space',stones:['aqua','moonstone'],line:'Meditation & tranquility'},
+    {name:'Protection Entry',stones:['obsidian','tourmaline'],line:'Grounding & protection'}
+  ];
+
+  var SELECT=[
+    {q:"A relationship I can't let go of",s:"Will this connection move forward — or is it time to release?",insight:'This Situation',product:'Situation Timing Analysis',gem:'rose',intention:'Love & Attraction'},
+    {q:"A situation that feels stuck",s:"Why does this feel blocked — and how should I move with it?",insight:'This Situation',product:'Situation Timing Analysis',gem:'clear',intention:'Focus & Calm'},
+    {q:"The direction of this year",s:"What kind of year am I stepping into?",insight:'This Year',product:'Annual Strategy Map',gem:'citrine',intention:'Wealth & Vitality'},
+    {q:"Today's energy",s:"What's better done today — and what's better not forced?",insight:'Today',product:'Daily Timing Awareness',gem:'aqua',intention:'Focus & Calm'}
+  ];
+
+  var LOOP=[
+    {t:'Energy Insight',s:'Where you are now'},
+    {t:'Intention',s:'What it points to'},
+    {t:'Crystals',s:'A stone to anchor'},
+    {t:'Experience',s:'Digital or physical'},
+    {t:'Return',s:'To the next insight'}
+  ];
+
+  /* tiny helper for safe text */
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+  /* facet SVG */
+  function facet(g){return '<svg class="facet" viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="f'+g.id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+g.c1+'"/><stop offset="1" stop-color="'+g.c2+'"/></linearGradient></defs><polygon points="30,3 50,22 41,55 19,55 10,22" fill="url(#f'+g.id+')" stroke="rgba(255,255,255,.5)" stroke-width="1"/><polygon points="30,3 50,22 30,26 10,22" fill="rgba(255,255,255,.22)"/><polygon points="30,26 41,55 19,55" fill="rgba(0,0,0,.10)"/></svg>';}
+
+  /* ---- render intention selector ---- */
+  var selGrid=$('selGrid');
+  selGrid.innerHTML=SELECT.map(function(o,i){
+    return '<button class="sel-card" type="button" aria-pressed="false" data-sel="'+i+'"><span class="ix">0'+(i+1)+'</span><span><span class="qt">'+esc(o.q)+'</span><span class="qs">'+esc(o.s)+'</span></span></button>';
+  }).join('');
+  var selResult=$('selResult');
+  selGrid.addEventListener('click',function(e){
+    var b=e.target.closest('[data-sel]'); if(!b)return;
+    var cards=selGrid.querySelectorAll('.sel-card');
+    cards.forEach(function(c){c.classList.remove('active');c.setAttribute('aria-pressed','false');});
+    b.classList.add('active');b.setAttribute('aria-pressed','true');
+    var o=SELECT[+b.getAttribute('data-sel')], g=GBY[o.gem];
+    $('srInsight').childNodes[0].nodeValue=o.insight;
+    $('srProduct').textContent=o.product;
+    $('srCrystal').childNodes[0].nodeValue=g.name;
+    $('srIntention').textContent=o.intention;
+    $('srGem').style.background=grad(g);
+    selResult.classList.add('show');
+  });
+
+  /* ---- render intention cards ---- */
+  $('intentGrid').innerHTML=INTENTIONS.map(function(it){
+    var gemDots=it.stones.map(function(s){return '<span class="g" style="background:'+grad(GBY[s])+'"></span>';}).join('');
+    var names=it.stones.map(function(s){return GBY[s].name;}).join(' · ');
+    return '<div class="int-card reveal"><div class="gems">'+gemDots+'</div><h4>'+esc(it.title)+'</h4><div class="stones">'+esc(names)+'</div><p>'+esc(it.purpose)+'</p><a class="shop" href="#gems">Shop these →</a></div>';
+  }).join('');
+
+  /* ---- render gemstone grid ---- */
+  $('gemGrid').innerHTML=GEMS.map(function(g){
+    return '<div class="gcard reveal"><div class="gv" style="background:'+grad(g)+'">'+facet(g)+'</div><div class="gb"><span class="gp">'+esc(g.purpose)+'</span><h4>'+esc(g.name)+'</h4><div class="grow"><span class="gpr">€'+g.price+'</span><button class="gadd" type="button" data-add data-id="'+g.id+'" data-name="'+esc(g.name)+'" data-sub="'+esc(g.purpose)+'" data-price="'+g.price+'" data-accent="'+g.c2+'">Add</button></div></div></div>';
+  }).join('');
+
+  /* ---- render energy zones ---- */
+  $('zoneRow').innerHTML=ZONES.map(function(z){
+    var dots=z.stones.map(function(s){return '<span class="g" style="background:'+grad(GBY[s])+'"></span>';}).join('');
+    var names=z.stones.map(function(s){return GBY[s].name;}).join(' + ');
+    return '<div class="tile reveal"><div class="tgems">'+dots+'</div><div class="tname">'+esc(z.name)+'</div><div class="tline">'+esc(names)+'</div><div class="tgo">'+esc(z.line.toUpperCase())+'</div></div>';
+  }).join('');
+
+  /* ---- render flow loop (circular desktop + stacked mobile) ---- */
+  var loopWrap=$('loopWrap');
+  var R=39; // % radius from centre of square container
+  var loopFrag=document.createDocumentFragment();
+  LOOP.forEach(function(n,i){
+    var ang=(-90+i*(360/LOOP.length))*Math.PI/180;
+    var x=50+Math.cos(ang)*R, y=50+Math.sin(ang)*R;
+    var el=document.createElement('div');
+    el.className='loop-node';
+    el.style.left=x+'%'; el.style.top=y+'%';
+    el.style.transform='translate(-50%,-50%)';
+    el.style.marginLeft='0';
+    el.innerHTML='<div class="ln-dot">0'+(i+1)+'</div><div class="ln-t">'+esc(n.t)+'</div><div class="ln-s">'+esc(n.s)+'</div>';
+    loopFrag.appendChild(el);
+  });
+  loopWrap.appendChild(loopFrag);
+  $('loopMobile').innerHTML=LOOP.map(function(n,i){
+    return '<div style="display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)"><div class="ln-dot" style="margin:0">0'+(i+1)+'</div><div><div class="ln-t">'+esc(n.t)+'</div><div class="ln-s">'+esc(n.s)+'</div></div></div>';
+  }).join('')+'<div style="text-align:center;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.14em;color:var(--dim);padding-top:16px">↻ AND BACK TO INSIGHT</div>';
+
+  /* ---- ambient motes (DPR-aware, pauses off-screen & when tab hidden) ---- */
+  var canvas=$('motes');
+  if(canvas && canvas.getContext && !reduce){
+    var ctx=canvas.getContext('2d'),M=[],W,H,dpr=1,raf=null,visible=true,inView=true;
+    function rs(){
+      dpr=Math.min(window.devicePixelRatio||1,2);
+      W=canvas.offsetWidth;H=canvas.offsetHeight;
+      canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      var n=Math.min(40,Math.floor(W*H/26000));M=[];
+      for(var i=0;i<n;i++)M.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+0.4,a:Math.random()*0.24+0.05,tw:Math.random()*0.01+0.003,d:Math.random()<.5?1:-1,vy:-(Math.random()*0.14+0.03),vx:(Math.random()-.5)*0.05});
+    }
+    function dr(){
+      ctx.clearRect(0,0,W,H);
+      for(var i=0;i<M.length;i++){var m=M[i];m.a+=m.tw*m.d;if(m.a>0.3){m.a=0.3;m.d=-1;}if(m.a<0.04){m.a=0.04;m.d=1;}m.y+=m.vy;m.x+=m.vx;if(m.y<-6){m.y=H+6;m.x=Math.random()*W;}ctx.beginPath();ctx.arc(m.x,m.y,m.r,0,6.283);ctx.fillStyle='rgba(191,160,89,'+m.a+')';ctx.fill();}
+      raf=requestAnimationFrame(dr);
+    }
+    function play(){if(raf===null && visible && inView){raf=requestAnimationFrame(dr);}}
+    function stop(){if(raf!==null){cancelAnimationFrame(raf);raf=null;}}
+    function sync(){ if(visible && inView){play();} else {stop();} }
+    rs();play();
+    // debounced resize
+    var rt;
+    window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){rs();},180);},{passive:true});
+    document.addEventListener('visibilitychange',function(){visible=!document.hidden;sync();});
+    // pause when hero scrolls out of view
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){inView=es[0].isIntersecting;sync();},{threshold:0}).observe(canvas);
+    }
+  }
+
+  /* ---- cart (with localStorage persistence) ---- */
+  var STORE='tte_cart_v1';
+  var cart=[];
+  try{var saved=JSON.parse(localStorage.getItem(STORE));if(Array.isArray(saved))cart=saved;}catch(e){}
+  function persist(){try{localStorage.setItem(STORE,JSON.stringify(cart));}catch(e){}}
+
+  var overlay=$('overlay'),drawer=$('drawer'),body=$('drawerBody'),foot=$('drawerFoot'),
+      openCartBtn=$('openCart'),lastFocus=null;
+
+  function focusables(){return drawer.querySelectorAll('button:not([disabled]),a[href],input,[tabindex]:not([tabindex="-1"])');}
+  function openCart(){
+    lastFocus=document.activeElement;
+    overlay.classList.add('open');drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden','false');document.body.classList.add('cart-open');
+    var f=focusables();if(f.length)f[0].focus();
+  }
+  function closeCart(){
+    overlay.classList.remove('open');drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden','true');document.body.classList.remove('cart-open');
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+  openCartBtn.addEventListener('click',openCart);
+  $('closeCart').addEventListener('click',closeCart);
+  overlay.addEventListener('click',closeCart);
+
+  /* focus trap inside drawer */
+  drawer.addEventListener('keydown',function(e){
+    if(e.key!=='Tab')return;
+    var f=focusables();if(!f.length)return;
+    var first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  });
+
+  /* ---- mobile menu ---- */
+  var menuToggle=$('menuToggle'),mobileNav=$('mobileNav');
+  function setMenu(open){
+    document.body.classList.toggle('menu-open',open);
+    menuToggle.setAttribute('aria-expanded',open?'true':'false');
+    menuToggle.setAttribute('aria-label',open?'Close menu':'Open menu');
+  }
+  menuToggle.addEventListener('click',function(){setMenu(!document.body.classList.contains('menu-open'));});
+  mobileNav.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false);});
+
+  /* global escape: close whichever is open */
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      if(drawer.classList.contains('open'))closeCart();
+      if(document.body.classList.contains('menu-open'))setMenu(false);
+    }
+  });
+
+  /* add to cart (event delegation) */
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-add]'); if(!b)return;
+    var id=b.getAttribute('data-id'),ex=cart.find(function(c){return c.id===id;});
+    if(ex){ex.qty++;}else{cart.push({id:id,name:b.getAttribute('data-name'),sub:b.getAttribute('data-sub'),price:+b.getAttribute('data-price'),accent:b.getAttribute('data-accent')||'var(--jade)',qty:1});}
+    render();bumpCount();openCart();
+  });
+  body.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-act]'); if(!b)return;
+    var id=b.getAttribute('data-id'),act=b.getAttribute('data-act'),c=cart.find(function(x){return x.id===id;});if(!c)return;
+    if(act==='inc')c.qty++;if(act==='dec'){c.qty--;if(c.qty<=0)cart=cart.filter(function(x){return x.id!==id;});}if(act==='rm')cart=cart.filter(function(x){return x.id!==id;});
+    render();
+  });
+
+  var countEl=$('cartCount');
+  function bumpCount(){countEl.classList.add('bump');setTimeout(function(){countEl.classList.remove('bump');},250);}
+  function render(){
+    countEl.textContent=cart.reduce(function(s,c){return s+c.qty;},0);
+    if(cart.length===0){body.innerHTML='<div class="cart-empty"><span class="ring-mark"><span class="r"></span><span class="dot"></span></span>Your cart is empty.<br>Begin with an insight or a stone.</div>';foot.style.display='none';persist();return;}
+    foot.style.display='block';
+    body.innerHTML=cart.map(function(c){return '<div class="ci"><div class="ci-acc" style="background:'+c.accent+'"></div><div class="ci-main"><div class="ci-name">'+esc(c.name)+'</div><div class="ci-sub">'+esc(c.sub)+'</div><div class="ci-controls"><div class="qty"><button type="button" data-act="dec" data-id="'+c.id+'" aria-label="Decrease quantity">−</button><span>'+c.qty+'</span><button type="button" data-act="inc" data-id="'+c.id+'" aria-label="Increase quantity">+</button></div><button class="rm" type="button" data-act="rm" data-id="'+c.id+'">Remove</button></div></div><div class="ci-price">€'+(c.price*c.qty)+'</div></div>';}).join('');
+    $('subtotal').textContent='€'+cart.reduce(function(s,c){return s+c.price*c.qty;},0);
+    persist();
+  }
+  $('checkoutBtn').addEventListener('click',function(){
+    $('coMsg').textContent='Demo checkout — readings would then collect your details for a timing reading; stones ship to your address. Secure payment, then delivery by email or post.';
+  });
+  render();
+
+  /* ---- newsletter ---- */
+  $('newsForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=$('newsEmail').value.trim(),note=$('newsNote');
+    if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){note.textContent='Welcome to the circle. Watch for the next turn of the season.';$('newsEmail').value='';}
+    else{note.textContent='Please enter a valid email address.';$('newsEmail').focus();}
+  });
+
+  /* ---- header shadow on scroll (rAF-throttled, passive) ---- */
+  var header=document.querySelector('header'),ticking=false;
+  function onScroll(){
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(function(){
+      header.classList.toggle('scrolled',window.pageYOffset>10);
+      ticking=false;
+    });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  /* ---- scrollspy: highlight active nav section ---- */
+  var navMap={};
+  document.querySelectorAll('.nav-links a, .mobile-nav a').forEach(function(a){
+    var h=a.getAttribute('href');if(h&&h.charAt(0)==='#'&&h.length>1){(navMap[h.slice(1)]=navMap[h.slice(1)]||[]).push(a);}
+  });
+  var spyIds=['insights','intent','live','about','member'];
+  if('IntersectionObserver' in window){
+    var current=null;
+    var spy=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var id=en.target.id;
+          if(id===current)return;current=id;
+          Object.keys(navMap).forEach(function(k){navMap[k].forEach(function(a){a.classList.toggle('active',k===id);});});
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px',threshold:0});
+    spyIds.forEach(function(id){var el=$(id);if(el)spy.observe(el);});
+  }
+
+  /* ---- reveal on scroll ---- */
+  function observe(){
+    if(!reduce && 'IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:0.1,rootMargin:'0px 0px -8% 0px'});
+      document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+    } else {document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});}
+  }
+  observe();
+})();
+</script>
+</body>
+</html>
